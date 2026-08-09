@@ -52,7 +52,7 @@ def start_comfy_instance(port):
             "--listen", "127.0.0.1",
             "--port", str(port),
             "--gpu-only",
-            "--fp16-vae",
+            "--fp32-vae",  # FIX: Prevents FP16 VAE NaN black squares
             "--use-pytorch-cross-attention",
             "--disable-auto-launch"
         ],

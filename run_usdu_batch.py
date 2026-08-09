@@ -121,7 +121,7 @@ def start_comfyui_server(worker_id, gpu_id, port):
             "--listen", "127.0.0.1",
             "--port", str(port),
             "--gpu-only" if GPU_COUNT > 0 else "--cpu",
-            "--fp16-vae",
+            "--fp32-vae",  # FIX: Switches to FP32 VAE precision to prevent NaN black tile outputs
             "--use-pytorch-cross-attention",
             "--disable-auto-launch"
         ],
@@ -309,6 +309,7 @@ def main():
         usdu_inputs["tile_height"] = TILE_SIZE
         usdu_inputs["batch_size"] = TILE_BATCH_SIZE
         usdu_inputs["force_uniform_tiles"] = True
+        usdu_inputs["tiled_decode"] = True  # FIX: Forces Tiled VAE decode to avoid memory overflows
         usdu_inputs.setdefault("mode_type", "Linear")
         usdu_inputs.setdefault("mask_blur", 8)
         usdu_inputs.setdefault("tile_padding", 32)
@@ -317,7 +318,6 @@ def main():
         usdu_inputs.setdefault("seam_fix_denoise", 0.35)
         usdu_inputs.setdefault("seam_fix_padding", 32)
         usdu_inputs.setdefault("seam_fix_mask_blur", 8)
-        usdu_inputs.setdefault("tiled_decode", False)
 
     comfy_dir = find_comfyui_dir()
 

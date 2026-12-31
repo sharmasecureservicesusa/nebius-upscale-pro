@@ -1,17 +1,6 @@
 name: Build, Test, and Push Docker Image
 
-on:
-  push:
-    branches:
-      - main
-      - master
-    paths-ignore:
-      - 'README.md'
-      - 'docs/**'
-      - '.gitignore'
-      - '.github/workflows/*'
-  workflow_dispatch:
-
+on: workflow_dispatch
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}

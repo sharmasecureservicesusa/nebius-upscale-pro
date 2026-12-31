@@ -1,42 +1,6 @@
 name: Deploy Mutli GPU Job to Nebius
 
-on:
-  push:
-    branches:
-      - prod_deploy
-    paths-ignore:
-      - 'README.md'
-      - 'docs/**'
-      - '.gitignore'
-      - '.github/workflows/*'
-  workflow_dispatch:
-    inputs:
-      upscale_factor:
-        description: 'Upscale factor'
-        required: false
-        default: '4.0'
-        type: string
-      gpu_platform:
-        description: 'Nebius GPU Platform'
-        required: false
-        default: 'gpu-l40s-d'
-        type: string
-      gpu_preset:
-        description: 'Nebius GPU Preset'
-        required: false
-        default: '2gpu-64vcpu-384gb'
-        type: string
-      disk_size:
-        description: 'Disk size'
-        required: false
-        default: '250Gi'
-        type: string
-      timeout:
-        description: 'Job execution timeout'
-        required: false
-        default: '4h'
-        type: string
-
+on: workflow_dispatch
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
